@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mia Bella Beauty – Nakuru</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #fdf6ee;
+    --blush: #e8b4a0;
+    --rose: #c9766a;
+    --burgundy: #7a2e2e;
+    --cocoa: #3b1f1a;
+    --gold: #c8a96e;
+    --gold-light: #e5d4aa;
+    --white: #fff;
+    --text: #2a1410;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: .5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(253,246,238,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,169,110,.25);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 30px rgba(58,31,26,.08); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 600; letter-spacing: .04em;
+    color: var(--burgundy); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: .82rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--cocoa); font-weight: 500;
+    position: relative; padding-bottom: 3px;
+    transition: color .3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--burgundy); color: var(--cream) !important;
+    padding: .5rem 1.4rem !important; border-radius: 2px;
+    transition: background .3s !important;
+  }
+  .nav-cta:hover { background: var(--rose) !important; }
+  .nav-cta::after { display: none !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--cocoa); transition: .3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: .75rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 2rem; height: 1px; background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    line-height: 1.05; font-weight: 300;
+    color: var(--burgundy); margin-bottom: 1.8rem;
+  }
+  .hero-title em { font-style: italic; color: var(--rose); }
+
+  .hero-desc {
+    font-size: 1rem; line-height: 1.75; color: #5a3530;
+    max-width: 420px; margin-bottom: 2.8rem; font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: var(--burgundy); color: var(--cream);
+    padding: .85rem 2rem; font-size: .82rem; letter-spacing: .1em;
+    text-transform: uppercase; text-decoration: none; font-weight: 500;
+    border: 1px solid var(--burgundy); transition: all .3s; border-radius: 2px;
+  }
+  .btn-primary:hover { background: transparent; color: var(--burgundy); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: transparent; color: var(--burgundy);
+    padding: .85rem 2rem; font-size: .82rem; letter-spacing: .1em;
+    text-transform: uppercase; text-decoration: none; font-weight: 500;
+    border: 1px solid var(--burgundy); transition: all .3s; border-radius: 2px;
+  }
+  .btn-outline:hover { background: var(--burgundy); color: var(--cream); }
+
+  /* hero right: decorative panel */
+  .hero-right {
+    position: relative;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--rose) 60%, var(--burgundy) 100%);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,.18) 0%, transparent 70%);
+  }
+
+  /* Decorative rings */
+  .ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.15);
+  }
+  .ring-1 { width: 600px; height: 600px; top: -150px; right: -150px; }
+  .ring-2 { width: 400px; height: 400px; top: 50px; right: -50px; }
+  .ring-3 { width: 200px; height: 200px; bottom: 80px; left: 40px; }
+
+  .hero-badge {
+    position: relative; z-index: 2;
+    text-align: center; color: var(--white);
+  }
+  .hero-badge-icon {
+    font-size: 5rem; margin-bottom: 1rem; display: block;
+    filter: drop-shadow(0 4px 20px rgba(0,0,0,.2));
+  }
+  .hero-badge-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; letter-spacing: .05em;
+    line-height: 1.2;
+  }
+  .hero-badge-sub {
+    font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+    opacity: .75; margin-top: .5rem;
+  }
+
+  /* floating pills */
+  .pill {
+    position: absolute; z-index: 3;
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50px;
+    padding: .6rem 1.2rem;
+    color: white; font-size: .8rem;
+    display: flex; align-items: center; gap: .5rem;
+    animation: floatPill 4s ease-in-out infinite;
+  }
+  .pill-1 { top: 18%; left: 8%; animation-delay: 0s; }
+  .pill-2 { top: 38%; right: 6%; animation-delay: 1.5s; }
+  .pill-3 { bottom: 22%; left: 12%; animation-delay: .8s; }
+
+  @keyframes floatPill {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-strip {
+    background: var(--burgundy); color: var(--gold-light);
+    padding: .8rem 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; width: max-content;
+    animation: marqueeScroll 22s linear infinite;
+  }
+  .marquee-item {
+    white-space: nowrap; font-size: .78rem; letter-spacing: .15em;
+    text-transform: uppercase; font-weight: 400;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+  @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 6rem 6rem; }
+  .section-label {
+    font-size: .72rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: .8rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .section-label::before { content: ''; width: 1.5rem; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; color: var(--burgundy); line-height: 1.2;
+  }
+
+  /* ── PRODUCTS ── */
+  .products { background: white; }
+  .products-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    position: relative; overflow: hidden;
+    border-radius: 4px; cursor: pointer;
+    transition: transform .4s cubic-bezier(.25,.8,.25,1);
+  }
+  .product-card:hover { transform: translateY(-6px); }
+  .product-card:hover .product-img-overlay { opacity: 1; }
+  .product-card:hover .product-actions { transform: translateY(0); opacity: 1; }
+
+  .product-img {
+    height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative;
+  }
+  .product-img-overlay {
+    position: absolute; inset: 0;
+    background: rgba(122,46,46,.12);
+    opacity: 0; transition: opacity .3s;
+  }
+  .product-actions {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1rem;
+    transform: translateY(100%); opacity: 0;
+    transition: all .35s cubic-bezier(.25,.8,.25,1);
+    display: flex; gap: .6rem;
+  }
+  .product-actions a {
+    flex: 1; text-align: center;
+    background: var(--burgundy); color: var(--cream);
+    padding: .6rem; font-size: .75rem; letter-spacing: .08em;
+    text-transform: uppercase; text-decoration: none; border-radius: 2px;
+    transition: background .2s;
+  }
+  .product-actions a:hover { background: var(--rose); }
+
+  .product-info { padding: 1.2rem; background: var(--cream); }
+  .product-category {
+    font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .3rem;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--cocoa); font-weight: 600;
+    margin-bottom: .3rem;
+  }
+  .product-desc { font-size: .8rem; color: #7a5550; line-height: 1.5; }
+
+  /* product bg colors */
+  .bg-blush { background: linear-gradient(135deg, #fde8e0, #f2c2b4); }
+  .bg-gold  { background: linear-gradient(135deg, #faf0da, #e5d0a2); }
+  .bg-rose  { background: linear-gradient(135deg, #f5ddd8, #e8b4a0); }
+  .bg-wine  { background: linear-gradient(135deg, #e8d5d5, #d4a0a0); }
+  .bg-nude  { background: linear-gradient(135deg, #f8ede6, #edd5c5); }
+  .bg-dark  { background: linear-gradient(135deg, #3b1f1a, #5a2e28); }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: 6rem; align-items: center;
+    background: var(--cream);
+  }
+
+  .about-visual {
+    position: relative; height: 520px;
+  }
+  .about-card-main {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, var(--blush), var(--rose));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem;
+  }
+  .about-card-accent {
+    position: absolute; bottom: -30px; right: -30px;
+    width: 200px; height: 200px;
+    background: var(--burgundy);
+    border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--gold-light); text-align: center; padding: 1.5rem;
+  }
+  .about-card-accent strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; line-height: 1;
+    display: block;
+  }
+  .about-card-accent span { font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; }
+
+  .about-content { max-width: 480px; }
+  .about-content p {
+    font-size: 1rem; line-height: 1.8; color: #5a3530;
+    margin-bottom: 1.4rem; font-weight: 300;
+  }
+
+  .about-pillars {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+  .pillar {
+    padding: 1.2rem;
+    border: 1px solid rgba(200,169,110,.3);
+    border-radius: 4px;
+    background: white;
+  }
+  .pillar-icon { font-size: 1.5rem; margin-bottom: .5rem; }
+  .pillar-title { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--burgundy); margin-bottom: .3rem; }
+  .pillar-desc { font-size: .8rem; color: #7a5550; line-height: 1.5; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--burgundy); }
+  .testimonials .section-label { color: var(--gold-light); }
+  .testimonials .section-label::before { background: var(--gold); }
+  .testimonials .section-title { color: var(--gold-light); }
+
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .review-card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 2rem; border-radius: 6px;
+    transition: background .3s;
+  }
+  .review-card:hover { background: rgba(255,255,255,.12); }
+
+  .review-stars { color: var(--gold); font-size: 1rem; letter-spacing: .1em; margin-bottom: 1rem; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-style: italic; line-height: 1.7;
+    color: var(--gold-light); margin-bottom: 1.2rem;
+  }
+  .review-author { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+
+  /* ── CONTACT ── */
+  .contact { background: white; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; margin-top: 3.5rem;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400; color: var(--burgundy); margin-bottom: 1.5rem;
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  .contact-icon {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(122,46,46,.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item-text { font-size: .9rem; color: #5a3530; line-height: 1.6; }
+  .contact-item-text strong { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: .2rem; font-weight: 500; }
+
+  .social-links { display: flex; gap: .8rem; margin-top: 2rem; }
+  .social-link {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(122,46,46,.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1rem;
+    transition: all .3s; color: var(--burgundy);
+  }
+  .social-link:hover { background: var(--burgundy); color: white; border-color: var(--burgundy); }
+
+  /* contact form */
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  .form-label { font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .form-input {
+    padding: .85rem 1.2rem;
+    border: 1px solid rgba(122,46,46,.2);
+    border-radius: 2px; background: var(--cream);
+    font-family: 'Jost', sans-serif; font-size: .9rem; color: var(--text);
+    transition: border-color .3s; outline: none;
+  }
+  .form-input:focus { border-color: var(--rose); }
+  .form-input::placeholder { color: #b09090; }
+  textarea.form-input { resize: vertical; min-height: 120px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--cocoa); color: rgba(255,255,255,.6);
+    padding: 3rem 6rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; color: var(--gold-light);
+  }
+  .footer-copy { font-size: .78rem; letter-spacing: .06em; }
+  .footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--gold); font-size: .9rem; }
+
+  /* ── ANIMATIONS on load ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow  { animation: fadeUp .7s ease both; }
+  .hero-title    { animation: fadeUp .7s ease .15s both; }
+  .hero-desc     { animation: fadeUp .7s ease .3s both; }
+  .hero-actions  { animation: fadeUp .7s ease .45s both; }
+  .hero-right    { animation: fadeUp .9s ease .2s both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 1rem 2rem; }
+    section { padding: 5rem 2.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 2.5rem 3rem; }
+    .hero-right { height: 380px; }
+    .about { grid-template-columns: 1fr; padding: 5rem 2.5rem; }
+    .about-visual { height: 300px; margin-bottom: 4rem; }
+    .about-card-accent { bottom: -20px; right: 0; width: 160px; height: 160px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { padding: 2rem 2.5rem; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .products-header { flex-direction: column; align-items: flex-start; }
+    .about-pillars { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">Mia <span>Bella</span> Beauty</a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Nakuru's Finest Beauty Destination</div>
+    <h1 class="hero-title">
+      Beauty That<br><em>Speaks</em><br>For Itself
+    </h1>
+    <p class="hero-desc">
+      Premium cosmetics, human hair wigs, quality jewellery, and skincare — curated for the modern African woman. Original products at prices that make you smile.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop Collection ↓</a>
+      <a href="tel:+254712388856" class="btn-outline">📞 Call Us</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+    <div class="pill pill-1">💄 Original Products</div>
+    <div class="pill pill-2">✨ Premium Quality</div>
+    <div class="pill pill-3">📍 Souk Plaza, Nakuru</div>
+    <div class="hero-badge">
+      <span class="hero-badge-icon">💋</span>
+      <div class="hero-badge-text">Mia Bella<br>Beauty</div>
+      <div class="hero-badge-sub">Est. Nakuru, Kenya</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <!-- items repeated twice for seamless loop -->
+    <div class="marquee-item"><span class="marquee-dot"></span> Human Hair Wigs</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Semi-Human Hair</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Quality Jewellery</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Skincare Products</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Makeup & Cosmetics</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Hair Extensions</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Original Handbags</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Affordable Prices</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Human Hair Wigs</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Semi-Human Hair</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Quality Jewellery</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Skincare Products</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Makeup & Cosmetics</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Hair Extensions</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Original Handbags</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Affordable Prices</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-label">Our Collection</div>
+      <h2 class="section-title">What We Offer</h2>
+    </div>
+    <a href="https://wa.me/254712388856" target="_blank" class="btn-outline" style="white-space:nowrap">Order on WhatsApp →</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img bg-blush">💇‍♀️<div class="product-img-overlay"></div>
+        <div class="product-actions">
+          <a href="https://wa.me/254712388856?text=Hi! I'm interested in Human Hair Wigs">Enquire</a>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Hair</div>
+        <div class="product-name">Human Hair Wigs</div>
+        <div class="product-desc">100% premium human hair wigs in various lengths, textures, and styles for every occasion.</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img bg-gold">✨<div class="product-img-overlay"></div>
+        <div class="product-actions">
+          <a href="https://wa.me/254712388856?text=Hi! I'm interested in Semi-Human Hair Wigs">Enquire</a>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Hair</div>
+        <div class="product-name">Semi-Human Wigs</div>
+        <div class="product-desc">Blended wigs offering the best of natural feel and durability at accessible price points.</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img bg-rose">💄<div class="product-img-overlay"></div>
+        <div class="product-actions">
+          <a href="https://wa.me/254712388856?text=Hi! I'm interested in Makeup products">Enquire</a>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Cosmetics</div>
+        <div class="product-name">Makeup & Cosmetics</div>
+        <div class="product-desc">Original branded makeup — foundations, lipsticks, eyeshadows, and more for every skin tone.</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img bg-nude">🧴<div class="product-img-overlay"></div>
+        <div class="product-actions">
+          <a href="https://wa.me/254712388856?text=Hi! I'm interested in Skincare products">Enquire</a>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Skincare</div>
+        <div class="product-name">Skincare Products</div>
+        <div class="product-desc">Brightening creams, day & night lotions, serums, and papaya-based glow treatments.</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img bg-wine">💎<div class="product-img-overlay"></div>
+        <div class="product-actions">
+          <a href="https://wa.me/254712388856?text=Hi! I'm interested in Jewellery">Enquire</a>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Accessories</div>
+        <div class="product-name">Quality Jewellery</div>
+        <div class="product-desc">Earrings, necklaces, rings, and bracelets — elegant pieces to complete any look.</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img bg-dark" style="color:var(--gold-light)">👜<div class="product-img-overlay"></div>
+        <div class="product-actions">
+          <a href="https://wa.me/254712388856?text=Hi! I'm interested in Handbags">Enquire</a>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Bags</div>
+        <div class="product-name">Original Handbags</div>
+        <div class="product-desc">Stylish handbags and clutches crafted for the fashion-forward woman on the go.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-card-main">🌸</div>
+    <div class="about-card-accent">
+      <strong>5★</strong>
+      <span>Rated by our clients</span>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">Beauty, Authenticity &amp; Confidence</h2>
+    <p>Mia Bella Beauty is Nakuru's go-to destination for premium beauty products. We believe every woman deserves to feel radiant — and that great beauty shouldn't break the bank.</p>
+    <p>Located in the heart of Nakuru at Souk Plaza (Chili's Club Building, opposite Naivas Downtown), we've curated a collection of original, high-quality products ranging from human hair wigs and makeup to skincare and accessories.</p>
+    <p>Walk in or order online — we're here to make you glow.</p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">✅</div>
+        <div class="pillar-title">100% Original</div>
+        <div class="pillar-desc">We stock only genuine, authenticated beauty products.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">💰</div>
+        <div class="pillar-title">Affordable</div>
+        <div class="pillar-desc">Premium quality at prices that work for every budget.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">📦</div>
+        <div class="pillar-title">Online Orders</div>
+        <div class="pillar-desc">Order via WhatsApp and get your products delivered.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">💬</div>
+        <div class="pillar-title">Great Service</div>
+        <div class="pillar-desc">Friendly, knowledgeable staff to help you find the best products.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="section-label">Customer Love</div>
+  <h2 class="section-title">What Our Clients Say</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Best wig shop in Nakuru, hands down. The quality is unmatched and the staff are so helpful. I always leave looking amazing."</div>
+      <div class="review-author">— Amina W., Nakuru</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"I ordered my skincare online and got it delivered the same day. The papaya cream has completely transformed my complexion!"</div>
+      <div class="review-author">— Cynthia O., Nakuru</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Affordable, original products and a beautiful selection. Mia Bella is the only place I trust for my beauty shopping in Nakuru."</div>
+      <div class="review-author">— Wanjiku M., Nakuru</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Visit or Contact Us</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>We'd love to hear from you</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-item-text">
+          <strong>Location</strong>
+          Souk Plaza (Chili's Club Building),<br>
+          Opposite Naivas Downtown, Ground Floor<br>
+          Nakuru, Kenya
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-item-text">
+          <strong>Phone / WhatsApp</strong>
+          <a href="tel:+254712388856" style="color:inherit">+254 712 388 856</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-item-text">
+          <strong>Email</strong>
+          <a href="mailto:dorisgichiniw@gmail.com" style="color:inherit">dorisgichiniw@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-item-text">
+          <strong>Hours</strong>
+          Monday – Saturday: 8:00 AM – 7:00 PM<br>
+          Sunday: 10:00 AM – 5:00 PM
+        </div>
+      </div>
+      <div class="social-links">
+        <a class="social-link" href="https://www.facebook.com/p/Mia-Bella-Beauty-100063903163545/" target="_blank" title="Facebook">📘</a>
+        <a class="social-link" href="https://www.instagram.com/miabella_beautynakuru/" target="_blank" title="Instagram">📸</a>
+        <a class="social-link" href="https://wa.me/254712388856" target="_blank" title="WhatsApp">💬</a>
+        <a class="social-link" href="https://www.tiktok.com/@humanhairwigsnakuru" target="_blank" title="TikTok">🎵</a>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="e.g. Jane Wanjiru" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone / WhatsApp</label>
+          <input type="tel" class="form-input" placeholder="+254 7XX XXX XXX" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">What are you interested in?</label>
+          <select class="form-input">
+            <option value="">Select a category…</option>
+            <option>Human Hair Wigs</option>
+            <option>Semi-Human Wigs</option>
+            <option>Makeup & Cosmetics</option>
+            <option>Skincare Products</option>
+            <option>Jewellery</option>
+            <option>Handbags</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" placeholder="Tell us what you're looking for…"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="align-self:flex-start">Send via WhatsApp →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mia Bella Beauty</div>
+  <div class="footer-tagline">"Where beauty meets authenticity"</div>
+  <div class="footer-copy">© 2025 Mia Bella Beauty, Nakuru. All rights reserved.</div>
+</footer>
+
+<script>
+  // Sticky nav shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // WhatsApp form handler
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const name = form[0].value;
+    const phone = form[1].value;
+    const interest = form[2].value;
+    const msg = form[3].value;
+    const text = encodeURIComponent(
+      `Hi Mia Bella Beauty! 👋\n\nName: ${name}\nPhone: ${phone}\nInterested in: ${interest}\n\nMessage: ${msg}`
+    );
+    window.open(`https://wa.me/254712388856?text=${text}`, '_blank');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .review-card, .pillar, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
